@@ -1,0 +1,40 @@
+package soc_map_pkg;
+
+  // ---------------------------------------------------------------------------
+  // AXI4-Lite Interconnect slave windows (byte ranges: base <= addr < base+size)
+  // ---------------------------------------------------------------------------
+  // S0: optional memory controller  -> 0x0000_0000 - 0x0FFF_FFFF (256 MB)
+  localparam logic [31:0] S0_BASE = 32'h0000_0000;
+  localparam logic [31:0] S0_SIZE = 32'h1000_0000;
+
+  // S1: AXI4-Lite-to-APB4 Bridge    -> 0x4000_0000 - 0x4000_3FFF (16 KB)
+  // NOTE: The LLD diagram showed an "example" S1 range of 0x1000_0000-0x1FFF_FFFF,
+  //       but the APB peripherals live at 0x4000_0000-0x4000_3FFF. The S1 window
+  //       is aligned with the APB window so CPU/DMA can actually reach the bridge.
+  //       Change these parameters if the SoC memory map is decided differently.
+  localparam logic [31:0] S1_BASE = 32'h4000_0000;
+  localparam logic [31:0] S1_SIZE = 32'h0000_4000;
+
+  // ---------------------------------------------------------------------------
+  // Bridge APB peripheral window (addresses outside -> AXI DECERR)
+  // ---------------------------------------------------------------------------
+  localparam logic [31:0] APB_WINDOW_BASE = 32'h4000_0000;
+  localparam logic [31:0] APB_WINDOW_SIZE = 32'h0000_4000;
+
+  // ---------------------------------------------------------------------------
+  // APB4 peripheral address map (4 KB per peripheral)
+  // ---------------------------------------------------------------------------
+  localparam logic [31:0] GPIO_BASE    = 32'h4000_0000; // PSEL0
+  localparam logic [31:0] TIMER_BASE   = 32'h4000_1000; // PSEL1
+  localparam logic [31:0] UART_BASE    = 32'h4000_2000; // PSEL2
+  localparam logic [31:0] SPI_WDT_BASE = 32'h4000_3000; // PSEL3
+  localparam logic [31:0] PERIPH_SIZE  = 32'h0000_1000;
+
+  // ---------------------------------------------------------------------------
+  // Verification / debug defaults
+  // ---------------------------------------------------------------------------
+  // Number of ACCESS-phase cycles with PREADY=0 allowed before timeout.
+  // Final value is still an open project decision; override via module parameter.
+  localparam int unsigned TIMEOUT_CYCLES = 256;
+
+endpackage : soc_map_pkg
