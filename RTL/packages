@@ -1,0 +1,20 @@
+package axi4lite_pkg;
+
+  // ---------------------------------------------------------------------------
+  // AXI4-Lite common widths (project specification)
+  // ---------------------------------------------------------------------------
+  localparam int unsigned AXI_ADDR_W = 32;
+  localparam int unsigned AXI_DATA_W = 32;
+  localparam int unsigned AXI_STRB_W = AXI_DATA_W / 8; // 4
+  localparam int unsigned AXI_PROT_W = 3;
+  localparam int unsigned AXI_RESP_W = 2;
+
+  // ---------------------------------------------------------------------------
+  // AXI4-Lite response encodings (BRESP / RRESP)
+  // ---------------------------------------------------------------------------
+  localparam logic [AXI_RESP_W-1:0] AXI_RESP_OKAY   = 2'b00;
+  localparam logic [AXI_RESP_W-1:0] AXI_RESP_EXOKAY = 2'b01; // unused in AXI4-Lite
+  localparam logic [AXI_RESP_W-1:0] AXI_RESP_SLVERR = 2'b10;
+  localparam logic [AXI_RESP_W-1:0] AXI_RESP_DECERR = 2'b11;
+
+endpackage : axi4lite_pkg
